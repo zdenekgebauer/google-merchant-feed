@@ -1,0 +1,33 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "testFramework": "codeception",
+    "tmpDir": "build/cache/infection",
+    "logs": {
+        "text": "build/reports/infection.txt",
+        "html": "build/reports/infection.html",
+        "summary": "build/reports/infection-summary.txt"
+    },
+    "minMsi": 100,
+    "minCoveredMsi": 100,
+    // every ignore below is an equivalent mutant, the behaviour stays the same
+    "mutators": {
+        "@default": true,
+        "MethodCallRemoval": {
+            "ignore": [
+                // endDocument() closes the open channel and rss elements itself and adds no output of its own
+                "ZdenekGebauer\\GoogleMerchantFeed\\Feed::close"
+            ]
+        },
+        "PregMatchRemoveDollar": {
+            "ignore": [
+                // the line is trimmed and (.+) cannot cross a newline, so it always runs to the end anyway
+                "ZdenekGebauer\\GoogleMerchantFeed\\Categories::parse"
+            ]
+        }
+    }
+}

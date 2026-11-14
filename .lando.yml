@@ -1,0 +1,82 @@
+name: googlemerchantfeed
+excludes:
+    - vendor
+services:
+    appserver:
+        type: php:8.5
+        via: cli
+        scanner: false
+        composer_version: 2-latest
+        xdebug: true
+        overrides:
+            environment:
+                XDEBUG_MODE: 'off'
+events:
+    post-start:
+        - appserver: php /app/build/check-wsl.php
+tooling:
+    install:
+        description: install third party packages
+        cmd:
+            - appserver: composer install
+    php:
+        service: appserver
+        dir: /app
+    composer:
+        service: appserver
+        dir: /app
+    dependency-analyser:
+        service: appserver
+        description: composer.json dependencies against their usage in code (composer-dependency-analyser)
+        dir: /app
+        cmd: php /app/vendor/bin/composer-dependency-analyser
+    infection:
+        service: appserver
+        description: mutation testing (Infection), details in build/reports/infection.txt
+        dir: /app
+        cmd: php -d xdebug.mode=coverage /app/vendor/bin/infection --threads=max --no-progress --show-mutations=0
+    phpstan:
+        service: appserver
+        description: static analysis (PHPStan)
+        dir: /app
+        cmd: php /app/vendor/bin/phpstan analyze -c build/phpstan.neon --no-progress --error-format=raw
+    phpstan-log:
+        service: appserver
+        description: static analysis (PHPStan) to build/reports/phpstan.txt
+        dir: /app
+        cmd: php /app/vendor/bin/phpstan analyze -c build/phpstan.neon --no-progress --error-format=raw > build/reports/phpstan.txt
+    rector:
+        service: appserver
+        description: rector dry-run
+        dir: /app
+        cmd: php /app/vendor/bin/rector --dry-run --no-progress-bar
+    rector-fix:
+        service: appserver
+        description: rector
+        dir: /app
+        cmd: php /app/vendor/bin/rector --no-progress-bar
+    ecs:
+        service: appserver
+        description: easy coding standards
+        dir: /app
+        cmd: php /app/vendor/bin/ecs check --no-progress-bar
+    ecs-fix:
+        service: appserver
+        description: easy coding standards
+        dir: /app
+        cmd: php /app/vendor/bin/ecs check --fix --no-progress-bar
+    codeception:
+        service: appserver
+        description: Run codeception
+        dir: /app
+        cmd: /app/vendor/bin/codecept
+    tests:
+        service: appserver
+        description: all tests (Codeception)
+        dir: /app
+        cmd: /app/vendor/bin/codecept run --html report-tests.html --env lando
+    coverage:
+        service: appserver
+        description: code coverage (Codeception)
+        dir: /app
+        cmd: XDEBUG_MODE=coverage /app/vendor/bin/codecept run --html report-coverage.html --coverage-html --coverage-text --env lando

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Shop</title>
+    <link>https://example.org/</link>
+    <description>Products &amp; more</description>
+    <item>
+      <g:id>item-1</g:id>
+      <title><![CDATA[Product title]]></title>
+      <description><![CDATA[Description]]></description>
+      <link>https://example.org/product</link>
+      <g:image_link>https://example.org/img.jpg</g:image_link>
+      <g:additional_image_link>https://example.org/img2.jpg?a=1&amp;b=2</g:additional_image_link>
+      <g:additional_image_link>https://example.org/img3.jpg</g:additional_image_link>
+      <g:video_link>https://example.org/video.mp4</g:video_link>
+      <g:mobile_link>https://m.example.org/product</g:mobile_link>
+      <g:warranty>
+        <g:duration>3</g:duration>
+        <g:duration_unit>year</g:duration_unit>
+      </g:warranty>
+      <g:availability>preorder</g:availability>
+      <g:availability_date>2026-12-01T08:00:00+01:00</g:availability_date>
+      <g:cost_of_goods_sold>800.00 CZK</g:cost_of_goods_sold>
+      <g:expiration_date>2027-01-31T00:00:00+01:00</g:expiration_date>
+      <g:price>1234.50 CZK</g:price>
+      <g:sale_price>999.90 CZK</g:sale_price>
+      <g:sale_price_effective_date>2026-12-01T00:00:00+01:00/2026-12-24T23:59:59+01:00</g:sale_price_effective_date>
+      <g:unit_pricing_measure>750ml</g:unit_pricing_measure>
+      <g:unit_pricing_base_measure>100ml</g:unit_pricing_base_measure>
+      <g:installment>
+        <g:months>6</g:months>
+        <g:amount>100.00 CZK</g:amount>
+        <g:downpayment>500.00 CZK</g:downpayment>
+        <g:credit_type>finance</g:credit_type>
+      </g:installment>
+      <g:subscription_cost>
+        <g:period>month</g:period>
+        <g:period_length>12</g:period_length>
+        <g:amount>350.00 CZK</g:amount>
+      </g:subscription_cost>
+      <g:loyalty_program>
+        <g:program_label>club</g:program_label>
+        <g:tier_label>gold</g:tier_label>
+        <g:price>1100.00 CZK</g:price>
+        <g:loyalty_points>10</g:loyalty_points>
+        <g:member_price_effective_date>2026-12-01T00:00:00+01:00/2026-12-31T23:59:59+01:00</g:member_price_effective_date>
+        <g:shipping_label>members</g:shipping_label>
+      </g:loyalty_program>
+      <g:auto_pricing_min_price>900.00 CZK</g:auto_pricing_min_price>
+      <g:google_product_category><![CDATA[Electronics > Communications > Telephony > Mobile Phones]]></g:google_product_category>
+      <g:product_type><![CDATA[Phones > Smartphones]]></g:product_type>
+      <g:brand><![CDATA[Brand & Co.]]></g:brand>
+      <g:gtin>8594000000001</g:gtin>
+      <g:gtin>8594000000002</g:gtin>
+      <g:mpn>MPN-1</g:mpn>
+      <g:identifier_exists>yes</g:identifier_exists>
+      <g:condition>refurbished</g:condition>
+      <g:adult>no</g:adult>
+      <g:multipack>6</g:multipack>
+      <g:is_bundle>yes</g:is_bundle>
+      <g:certification>
+        <g:certification_authority>EC</g:certification_authority>
+        <g:certification_name>EPREL</g:certification_name>
+        <g:certification_code>123456</g:certification_code>
+      </g:certification>
+      <g:document_link>https://example.org/manual.pdf</g:document_link>
+      <g:energy_efficiency_class>A+</g:energy_efficiency_class>
+      <g:min_energy_efficiency_class>G</g:min_energy_efficiency_class>
+      <g:max_energy_efficiency_class>A+++</g:max_energy_efficiency_class>
+      <g:age_group>adult</g:age_group>
+      <g:color>black</g:color>
+      <g:gender>unisex</g:gender>
+      <g:popularity_rank>42.5</g:popularity_rank>
+      <g:material><![CDATA[aluminium]]></g:material>
+      <g:pattern><![CDATA[striped]]></g:pattern>
+      <g:size><![CDATA[XL]]></g:size>
+      <g:size_type>regular</g:size_type>
+      <g:size_system>EU</g:size_system>
+      <g:item_group_id><![CDATA[group-1]]></g:item_group_id>
+      <g:item_group_title><![CDATA[Phone]]></g:item_group_title>
+      <g:variant_option>
+        <g:name><![CDATA[Colour]]></g:name>
+        <g:value><![CDATA[black]]></g:value>
+      </g:variant_option>
+      <g:variant_option>
+        <g:name><![CDATA[Memory]]></g:name>
+        <g:value><![CDATA[128 GB]]></g:value>
+      </g:variant_option>
+      <g:product_length>15 cm</g:product_length>
+      <g:product_width>7.5 cm</g:product_width>
+      <g:product_height>1 in</g:product_height>
+      <g:product_weight>0.2 kg</g:product_weight>
+      <g:product_detail>
+        <g:section_name>Display</g:section_name>
+        <g:attribute_name>Display size</g:attribute_name>
+        <g:attribute_value>6.2</g:attribute_value>
+      </g:product_detail>
+      <g:product_detail>
+        <g:attribute_name>Memory</g:attribute_name>
+        <g:attribute_value>128</g:attribute_value>
+      </g:product_detail>
+      <g:product_highlight>Fast charging</g:product_highlight>
+      <g:product_highlight>Waterproof</g:product_highlight>
+      <g:question_and_answer>
+        <g:question><![CDATA[Is it waterproof?]]></g:question>
+        <g:answer><![CDATA[Yes, IP68.]]></g:answer>
+      </g:question_and_answer>
+      <g:related_product>
+        <g:relationship_type>accessory</g:relationship_type>
+        <g:identifier_type>id</g:identifier_type>
+        <g:identifier>case-1</g:identifier>
+      </g:related_product>
+      <g:ads_redirect>https://example.org/ads</g:ads_redirect>
+      <g:custom_label_0><![CDATA[label 0]]></g:custom_label_0>
+      <g:custom_label_1><![CDATA[label 1]]></g:custom_label_1>
+      <g:custom_label_2><![CDATA[label 2]]></g:custom_label_2>
+      <g:custom_label_3><![CDATA[label 3]]></g:custom_label_3>
+      <g:custom_label_4><![CDATA[label 4]]></g:custom_label_4>
+      <g:promotion_id>PROMO1</g:promotion_id>
+      <g:promotion_id>PROMO2</g:promotion_id>
+      <g:lifestyle_image_link>https://example.org/lifestyle.jpg</g:lifestyle_image_link>
+      <g:short_title>Short</g:short_title>
+      <g:external_seller_id>seller-1</g:external_seller_id>
+      <g:excluded_destination>Display_ads</g:excluded_destination>
+      <g:included_destination>Shopping_ads</g:included_destination>
+      <g:included_destination>Free_listings</g:included_destination>
+      <g:shopping_ads_excluded_country>DE</g:shopping_ads_excluded_country>
+      <g:shopping_ads_excluded_country>AT</g:shopping_ads_excluded_country>
+      <g:pause>ads</g:pause>
+      <g:shipping>
+        <g:country>CZ</g:country>
+        <g:service>Express</g:service>
+        <g:price>99.00 CZK</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>2</g:max_handling_time>
+        <g:min_transit_time>1</g:min_transit_time>
+        <g:max_transit_time>3</g:max_transit_time>
+        <g:shipping_transit_business_days>M;T;W</g:shipping_transit_business_days>
+        <g:shipping_handling_business_days>M;F</g:shipping_handling_business_days>
+        <g:loyalty_program_label>club</g:loyalty_program_label>
+        <g:loyalty_tier_label>gold</g:loyalty_tier_label>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SK</g:country>
+        <g:service>Standard</g:service>
+        <g:price>120.00 CZK</g:price>
+      </g:shipping>
+      <g:shipping_label>oversized</g:shipping_label>
+      <g:shipping_weight>1.5 kg</g:shipping_weight>
+      <g:shipping_length>30 cm</g:shipping_length>
+      <g:shipping_width>20 cm</g:shipping_width>
+      <g:shipping_height>10 cm</g:shipping_height>
+      <g:ships_from_country>CZ</g:ships_from_country>
+      <g:max_handling_time>3</g:max_handling_time>
+      <g:min_handling_time>1</g:min_handling_time>
+      <g:shipping_transit_business_days>M;S</g:shipping_transit_business_days>
+      <g:shipping_handling_business_days>R;U</g:shipping_handling_business_days>
+      <g:free_shipping_threshold>
+        <g:country>CZ</g:country>
+        <g:price_threshold>1500.00 CZK</g:price_threshold>
+      </g:free_shipping_threshold>
+      <g:minimum_order_value>
+        <g:country>CZ</g:country>
+        <g:service>Express</g:service>
+        <g:surface>online_local</g:surface>
+        <g:price>200.00 CZK</g:price>
+      </g:minimum_order_value>
+      <g:return>
+        <g:country>CZ</g:country>
+        <g:item_condition>LIKE_NEW</g:item_condition>
+        <g:window_type>FINITE_RETURN_WINDOW</g:window_type>
+        <g:window_days>14</g:window_days>
+        <g:method>BY_MAIL</g:method>
+        <g:method>DROP_OFF_LOCATION</g:method>
+        <g:outcome>REFUND</g:outcome>
+        <g:outcome>STORE_CREDIT</g:outcome>
+        <g:shipping_fee>99.00 CZK</g:shipping_fee>
+        <g:shipping_fee_type>DEDUCTED_FROM_REFUND</g:shipping_fee_type>
+        <g:restocking_percentage_fee>10</g:restocking_percentage_fee>
+        <g:policy_url>https://example.org/returns</g:policy_url>
+      </g:return>
+      <g:return>
+        <g:country>SK</g:country>
+        <g:item_condition>DEFECTIVE_ONLY</g:item_condition>
+        <g:window_days>30</g:window_days>
+        <g:method>AT_A_KIOSK</g:method>
+        <g:method>IN_STORE</g:method>
+        <g:outcome>EXCHANGE</g:outcome>
+        <g:shipping_fee>0.00 CZK</g:shipping_fee>
+        <g:shipping_fee_type>CUSTOMER_RESPONSIBILITY</g:shipping_fee_type>
+        <g:restocking_fee>50.00 CZK</g:restocking_fee>
+      </g:return>
+      <g:return_policy_label>standard</g:return_policy_label>
+    </item>
+  </channel>
+</rss>
