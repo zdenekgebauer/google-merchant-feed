@@ -4,12 +4,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-02
+
+First release.
 
 ### Added
 
-- Composer package `zdenekgebauer/google-merchant-feed`, requires PHP 8.5, `ext-mbstring` and `ext-xmlwriter`.
-- Lando environment (WSL2), ECS, Rector, PHPStan (level max), composer-dependency-analyser, Codeception and Infection.
+- Composer package `zdenekgebauer/google-merchant-feed`, requires PHP 8.4, `ext-mbstring` and `ext-xmlwriter`.
+- Lando environment (WSL2), ECS, Rector, PHPStan (level max), composer-dependency-analyser, Codeception and Infection;
+  GitHub Actions build on PHP 8.4 and 8.5.
 - Unit tests with 100 % mutation score.
 - `Item::$autoPricingMinPrice` written as `g:auto_pricing_min_price`.
 - `Destination` cases `CLOUD_RETAIL`, `LOCAL_CLOUD_RETAIL`, `YOUTUBE_AFFILIATE`, `YOUTUBE_MERCHANDISE`.
@@ -55,8 +58,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - `Destination::BUY_ON_GOOGLE_LISTINGS` — no longer a supported destination.
-
 - `Tax`, `Item::setTaxes()`, `Item::getTaxes()` and `Item::$taxCategory` — the specification no longer defines
   `g:tax` and `g:tax_category`; tax is part of the price.
 - `Item::$transitTimeLabel` and `Item::$canonicalLink` — the specification no longer defines `g:transit_time_label`
   and `g:canonical_link`.
+
+[1.0.0]: https://github.com/zdenekgebauer/google-merchant-feed/releases/tag/1.0.0

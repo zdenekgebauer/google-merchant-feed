@@ -50,7 +50,7 @@ class UnitMeasure implements Format
 
     public const YD = 'yd';
 
-    /** @phpstan-param self::* $unit */
+    /** @param self::* $unit */
     public function __construct(public readonly float $quantity = 1, public readonly string $unit = self::CT)
     {
         if ($this->quantity <= 0 || !is_finite($this->quantity)) {

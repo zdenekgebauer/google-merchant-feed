@@ -10,7 +10,7 @@ class Dimension implements Format
 
     public const IN = 'in';
 
-    /** @phpstan-param self::* $unit */
+    /** @param self::* $unit */
     public function __construct(public readonly float $quantity, public readonly string $unit = self::CM)
     {
     }

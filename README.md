@@ -5,9 +5,8 @@ https://support.google.com/merchants/answer/7052112
 
 ## Requirements
 
-- PHP 8.5 or newer
-- `ext-mbstring`
-- `ext-xmlwriter`
+- PHP 8.4 or newer
+- `ext-mbstring` and `ext-xmlwriter`
 
 No runtime dependencies beyond that.
 
@@ -20,14 +19,20 @@ composer require zdenekgebauer/google-merchant-feed
 ## Usage
 
 ```php
+use ZdenekGebauer\GoogleMerchantFeed\Availability;
+use ZdenekGebauer\GoogleMerchantFeed\Condition;
 use ZdenekGebauer\GoogleMerchantFeed\Feed;
 use ZdenekGebauer\GoogleMerchantFeed\Item;
 use ZdenekGebauer\GoogleMerchantFeed\Price;
+use ZdenekGebauer\GoogleMerchantFeed\ProductDetail;
+use ZdenekGebauer\GoogleMerchantFeed\Shipping;
+use ZdenekGebauer\GoogleMerchantFeed\Weight;
 
 $feed = new Feed();
 // truncates the file; items are appended to it in batches, so the whole feed never sits in memory
 $feed->open('/path/to/google.xml', 'My shop', 'https://example.org/', 'Product feed');
 
+// required values
 $item = new Item(
     id: 'SKU-123',
     title: 'Samsung Galaxy S25 128 GB',
@@ -36,6 +41,30 @@ $item = new Item(
     imageLink: 'https://example.org/img/s25.jpg',
     price: new Price(19990.0, 'CZK'),
 );
+
+// optional values
+$item->availability = Availability::IN_STOCK;
+$item->condition = Condition::NEW;
+$item->salePrice = new Price(17990.0, 'CZK');
+$item->setAdditionalImageLinks(['https://example.org/img/s25-back.jpg']);
+$item->brand = 'Samsung';
+$item->setGtins(['8806095000000']);
+$item->mpn = 'SM-S931B';
+$item->googleProductCategory = '267';
+$item->productType = 'Electronics > Mobile phones';
+$item->itemGroupId = 'galaxy-s25';
+$item->color = 'black';
+$item->productWeight = new Weight(162, Weight::G);
+$item->addProductDetail(new ProductDetail('Memory', '128 GB', 'General'));
+$item->customLabel0 = 'new';
+
+$shipping = new Shipping('CZ', 'Standard', new Price(99.0, 'CZK'));
+$shipping->minHandlingTime = 1;
+$shipping->maxHandlingTime = 2;
+$shipping->minTransitTime = 1;
+$shipping->maxTransitTime = 3;
+$item->addShipping($shipping);
+
 $feed->add($item);
 // ...add more items
 
@@ -123,6 +152,53 @@ Notes on the files:
   after a download to detect a new taxonomy.
 - Lines are sorted alphabetically by the translated path, so the order differs between languages.
 - The Czech file contains a few no-break spaces (U+00A0) inside or at the end of names; they are kept in the path.
+
+## Errors
+
+`Feed::add()` validates the item before it writes anything and throws `InvalidArgumentException` when
+
+- `id`, `title`, `description` or `link` is empty
+- `price` is not greater than zero or is not finite
+- `link`, `image_link`, an additional image, `video_link` or a document link does not start with `http://` or
+  `https://`, or contains whitespace, control or non-ASCII characters (percent-encode each path segment, e.g. with
+  `rawurlencode()`)
+- a list exceeds its limit: 10 additional images, 5 document links, 100 product details, 30 variant options, related
+  products and questions, 2 size types and size systems
+- any other price of the item is in another currency than `price`
+- the item is a preorder without `availability_date`
+- a product dimension is outside 1–3000, the product weight outside 0–2000 or `popularity_rank` outside 0–100
+- `unit_pricing_base_measure` is not one Google supports (1, 2, 4, 8, 10, 100 of a unit, `75cl`, `750ml`, `50kg`,
+  `1000kg`)
+- only some of the shipping dimensions are set, or they mix units
+- a list of business days is empty or names a day twice
+- a shipping group sets more than one of `region`, `postal_code`, `location_id` and `location_group_name`
+- a return policy has no method, has a finite return window without `window_days`, or sets both restocking fees
+
+Further `InvalidArgumentException`s:
+
+| Thrown by | When |
+|---|---|
+| `UnitMeasure::__construct()` | the quantity is not greater than zero or is not finite |
+| `Item::setProductHighlights()` | 1 or more than 100 highlights (zero or 2–100 are allowed) |
+| `Item::setPromotionIds()` | more than 10 promotion IDs |
+
+`Feed::add()` and `Feed::close()` throw `LogicException` when `open()` was not called. `Categories::parse()` throws
+`RuntimeException` when the file cannot be opened or contains an invalid line.
+
+## Output notes
+
+- Values over the length limits of the specification are truncated silently, by characters — e.g. `id` 50, `title`
+  150, `description` 5000, `product_type` 750, `brand` and `mpn` 70, `custom_label_*` 100
+- HTML tags are stripped from `description`
+- Free text (title, description, brand, labels, variant names, questions and answers, …) is written as CDATA
+- Optional elements are omitted when `null`; handling times, transit times and `multipack` also when not positive
+- Booleans are written as `yes` / `no`, prices with two decimal places (`1234.50 CZK`)
+
+## Known Issues
+
+- Values are not checked against the specification beyond the rules above — e.g. the GTIN check digit, country or
+  currency codes, or the target countries of the data source
+- Only UTF-8 output
 
 ## Not implemented
 

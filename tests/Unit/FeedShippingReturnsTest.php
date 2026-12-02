@@ -45,7 +45,10 @@ class FeedShippingReturnsTest extends Unit
         $item = $this->createItem();
         $item->addFreeShippingThreshold(new FreeShippingThreshold('CZ', new Price(1500, 'CZK')));
         $this->tester->assertSame(
-            ['g:country' => 'CZ', 'g:price_threshold' => '1500.00 CZK'],
+            [
+                'g:country' => 'CZ',
+                'g:price_threshold' => '1500.00 CZK',
+            ],
             $this->children($this->writeFeed($item), 'g:free_shipping_threshold'),
         );
     }
@@ -57,11 +60,19 @@ class FeedShippingReturnsTest extends Unit
         $item->addMinimumOrderValue(new MinimumOrderValue('SK', new Price(10, 'CZK'), 'Express'));
         $xpath = $this->writeFeed($item);
         $this->tester->assertSame(
-            ['g:country' => 'CZ', 'g:surface' => 'online', 'g:price' => '200.00 CZK'],
+            [
+                'g:country' => 'CZ',
+                'g:surface' => 'online',
+                'g:price' => '200.00 CZK',
+            ],
             $this->children($xpath, 'g:minimum_order_value[1]'),
         );
         $this->tester->assertSame(
-            ['g:country' => 'SK', 'g:service' => 'Express', 'g:price' => '10.00 CZK'],
+            [
+                'g:country' => 'SK',
+                'g:service' => 'Express',
+                'g:price' => '10.00 CZK',
+            ],
             $this->children($xpath, 'g:minimum_order_value[2]'),
         );
     }
@@ -172,7 +183,10 @@ class FeedShippingReturnsTest extends Unit
             $item = $this->createItem();
             $item->addShipping($shipping);
             $this->tester->assertSame(
-                ['g:country' => 'US', $name => 'value'],
+                [
+                    'g:country' => 'US',
+                    $name => 'value',
+                ],
                 $this->children($this->writeFeed($item), 'g:shipping'),
             );
         }

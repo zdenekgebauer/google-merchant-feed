@@ -119,7 +119,10 @@ class FeedProductDetailsTest extends Unit
         $item = $this->createItem();
         $item->addQuestionAndAnswer(new QuestionAndAnswer('Is it waterproof?', 'Yes'));
         $this->tester->assertSame(
-            ['g:question' => 'Is it waterproof?', 'g:answer' => 'Yes'],
+            [
+                'g:question' => 'Is it waterproof?',
+                'g:answer' => 'Yes',
+            ],
             $this->children($this->writeFeed($item), 'g:question_and_answer'),
         );
     }
@@ -133,11 +136,19 @@ class FeedProductDetailsTest extends Unit
         );
         $xpath = $this->writeFeed($item);
         $this->tester->assertSame(
-            ['g:relationship_type' => 'accessory', 'g:identifier_type' => 'id', 'g:identifier' => 'SKU-2'],
+            [
+                'g:relationship_type' => 'accessory',
+                'g:identifier_type' => 'id',
+                'g:identifier' => 'SKU-2',
+            ],
             $this->children($xpath, 'g:related_product[1]'),
         );
         $this->tester->assertSame(
-            ['g:relationship_type' => 'substitute', 'g:identifier_type' => 'gtin', 'g:identifier' => '8594000000001'],
+            [
+                'g:relationship_type' => 'substitute',
+                'g:identifier_type' => 'gtin',
+                'g:identifier' => '8594000000001',
+            ],
             $this->children($xpath, 'g:related_product[2]'),
         );
     }
@@ -163,11 +174,17 @@ class FeedProductDetailsTest extends Unit
         $xpath = $this->writeFeed($item);
         $this->tester->assertSame('T-shirt', $this->value($xpath, 'g:item_group_title'));
         $this->tester->assertSame(
-            ['g:name' => 'colour', 'g:value' => 'red'],
+            [
+                'g:name' => 'colour',
+                'g:value' => 'red',
+            ],
             $this->children($xpath, 'g:variant_option[1]'),
         );
         $this->tester->assertSame(
-            ['g:name' => 'size', 'g:value' => 'M'],
+            [
+                'g:name' => 'size',
+                'g:value' => 'M',
+            ],
             $this->children($xpath, 'g:variant_option[2]'),
         );
     }
@@ -177,13 +194,20 @@ class FeedProductDetailsTest extends Unit
         $item = $this->createItem();
         $item->warranty = new Warranty(3, WarrantyUnit::YEAR);
         $this->tester->assertSame(
-            ['g:duration' => '3', 'g:duration_unit' => 'year'],
+            [
+                'g:duration' => '3',
+                'g:duration_unit' => 'year',
+            ],
             $this->children($this->writeFeed($item), 'g:warranty'),
         );
 
         $item->warranty = new Warranty(24, mileage: 100_000);
         $this->tester->assertSame(
-            ['g:duration' => '24', 'g:duration_unit' => 'month', 'g:mileage' => '100000'],
+            [
+                'g:duration' => '24',
+                'g:duration_unit' => 'month',
+                'g:mileage' => '100000',
+            ],
             $this->children($this->writeFeed($item), 'g:warranty'),
         );
     }

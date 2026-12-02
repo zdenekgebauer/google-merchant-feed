@@ -18,7 +18,7 @@
   "prefer-stable" : true,
   "config" : {
     "platform" : {
-      "php" : "8.5"
+      "php" : "8.4"
     },
     "preferred-install" : {
       "*" : "dist"
@@ -28,7 +28,7 @@
     }
   },
   "require" : {
-    "php" : ">=8.5",
+    "php" : ">=8.4",
     "ext-mbstring" : "*",
     "ext-xmlwriter" : "*"
   },
@@ -45,7 +45,7 @@
     "phpstan/phpstan" : "^2.3",
     "phpstan/phpstan-deprecation-rules" : "^2.0",
     "phpstan/phpstan-strict-rules" : "^2.1",
-    "rector/rector" : "^2.8",
+    "rector/rector" : "^2.9",
     "shipmonk/composer-dependency-analyser" : "^1.8",
     "symplify/easy-coding-standard" : "^13.3"
   }

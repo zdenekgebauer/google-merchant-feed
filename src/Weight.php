@@ -14,7 +14,7 @@ class Weight implements Format
 
     public const OZ = 'oz';
 
-    /** @phpstan-param self::* $unit */
+    /** @param self::* $unit */
     public function __construct(public readonly float $quantity, public readonly string $unit = self::KG)
     {
     }

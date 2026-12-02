@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
-use Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector;
 use Rector\Config\RectorConfig;
 
 return RectorConfig::configure()
@@ -13,15 +12,15 @@ return RectorConfig::configure()
             __DIR__ . '/tests',
         ]
     )
-    ->withPhpSets(php85: true)
+    ->withPhpSets(php84: true)
     ->withPHPStanConfigs([__DIR__ . '/build/phpstan.neon'])
-    ->withTypeCoverageLevel(10)
-    ->withDeadCodeLevel(10)
-    ->withCodeQualityLevel(10)
-    ->withPreparedSets(codingStyle: true, privatization: true, instanceOf: true, earlyReturn: true)
+    ->withTypeCoverageLevel(66)
+    ->withTypeCoverageDocblockLevel(16)
+    ->withDeadCodeLevel(71)
+    ->withCodeQualityLevel(66)
+    ->withPreparedSets(codingStyle: true, privatization: true)
     ->withSkip(
         [
-            NewlineAfterStatementRector::class,
             NewlineBeforeNewAssignSetRector::class,
             __DIR__ . '/tests/Support/_generated',
             __DIR__ . '/vendor',

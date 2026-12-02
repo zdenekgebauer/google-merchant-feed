@@ -30,16 +30,17 @@ return ECSConfig::configure()
         __DIR__ . '/tests',
     ])
     ->withPreparedSets(psr12: true)
-    ->withSpacesLevel(22)
-    ->withArrayLevel(9)
-    ->withControlStructuresLevel(14)
-    ->withDocblockLevel(11)
+    // withRules() replaces the rule list, so it must precede the levels, which append to it
     ->withRules([
         BlankLineBetweenImportGroupsFixer::class,
         DeclareStrictTypesFixer::class,
         NoUnusedImportsFixer::class,
         OrderedImportsFixer::class,
     ])
+    ->withSpacesLevel(22)
+    ->withArrayLevel(8)
+    ->withControlStructuresLevel(21)
+    ->withDocblockLevel(39)
     ->withConfiguredRule(NoExtraBlankLinesFixer::class, [
         'tokens' => ['extra'],
     ])

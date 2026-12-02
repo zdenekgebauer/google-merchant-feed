@@ -6,7 +6,7 @@ namespace ZdenekGebauer\GoogleMerchantFeed;
 
 readonly class Warranty
 {
-    /** @phpstan-param positive-int $duration */
+    /** @param positive-int $duration */
     public function __construct(
         public int $duration,
         public WarrantyUnit $unit = WarrantyUnit::MONTH,

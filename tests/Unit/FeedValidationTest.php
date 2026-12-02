@@ -227,7 +227,10 @@ class FeedValidationTest extends Unit
                 'auto_pricing_min_price',
                 static fn(Item $item, Price $price): Price => $item->autoPricingMinPrice = $price,
             ],
-            ['cost_of_goods_sold', static fn(Item $item, Price $price): Price => $item->costOfGoodsSold = $price],
+            [
+                'cost_of_goods_sold',
+                static fn(Item $item, Price $price): Price => $item->costOfGoodsSold = $price,
+            ],
             [
                 'free_shipping_threshold',
                 static fn(Item $item, Price $price) => $item->addFreeShippingThreshold(
@@ -254,10 +257,22 @@ class FeedValidationTest extends Unit
                 'minimum_order_value',
                 static fn(Item $item, Price $price) => $item->addMinimumOrderValue(new MinimumOrderValue('CZ', $price)),
             ],
-            ['return', static fn(Item $item, Price $price) => $item->addReturnPolicy($return($price, null))],
-            ['return', static fn(Item $item, Price $price) => $item->addReturnPolicy($return($czk, $price))],
-            ['sale_price', static fn(Item $item, Price $price): Price => $item->salePrice = $price],
-            ['shipping', static fn(Item $item, Price $price) => $item->addShipping(new Shipping('CZ', price: $price))],
+            [
+                'return',
+                static fn(Item $item, Price $price) => $item->addReturnPolicy($return($price, null)),
+            ],
+            [
+                'return',
+                static fn(Item $item, Price $price) => $item->addReturnPolicy($return($czk, $price)),
+            ],
+            [
+                'sale_price',
+                static fn(Item $item, Price $price): Price => $item->salePrice = $price,
+            ],
+            [
+                'shipping',
+                static fn(Item $item, Price $price) => $item->addShipping(new Shipping('CZ', price: $price)),
+            ],
             [
                 'subscription_cost',
                 static fn(Item $item, Price $price): SubscriptionCost => $item->subscriptionCost = new SubscriptionCost(

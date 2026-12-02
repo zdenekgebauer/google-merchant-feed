@@ -81,7 +81,7 @@ class Feed extends \XMLWriter
 
     private function assertInRange(string $name, ?float $value, float $min, float $max): void
     {
-        if ($value !== null && !($value >= $min && $value <= $max)) {
+        if ($value !== null && (!($value >= $min) || !($value <= $max))) {
             throw new \InvalidArgumentException($name . ' must be between ' . $min . ' and ' . $max);
         }
     }
@@ -107,7 +107,11 @@ class Feed extends \XMLWriter
 
     private function assertRequiredValues(Item $item): void
     {
-        foreach (['id' => $item->id, 'title' => $item->title, 'description' => $item->description] as $name => $value) {
+        foreach ([
+            'id' => $item->id,
+            'title' => $item->title,
+            'description' => $item->description,
+        ] as $name => $value) {
             if ($value === '') {
                 throw new \InvalidArgumentException($name . ' is required');
             }

@@ -6,7 +6,7 @@ namespace ZdenekGebauer\GoogleMerchantFeed;
 
 readonly class Installment
 {
-    /** @phpstan-param positive-int $months */
+    /** @param positive-int $months */
     public function __construct(
         public int $months,
         public Price $amount,

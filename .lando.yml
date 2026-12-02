@@ -3,7 +3,7 @@ excludes:
     - vendor
 services:
     appserver:
-        type: php:8.5
+        type: php:8.4
         via: cli
         scanner: false
         composer_version: 2-latest
